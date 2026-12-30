@@ -163,6 +163,8 @@
   "batteryCold": "The battery is cold: charging may be limited.",
   "batteryHot": "The battery is hot: charging may be limited.",
   "generatorRunning": "Generator running",
+  "generator": "Generator",
+  "generatorOn": "Running",
   "voltageHigh": "{phase} is at {volts}: above {limit} an inverter limits its power or switches off.",
   "fuseHigh": "{phase} draws {amps} of the {fuse} main fuse.",
   "voltageToday": "Today {d} above {limit}; highest {volts} on {phase} at {time}.",

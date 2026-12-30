@@ -163,6 +163,8 @@
   "batteryCold": "La batterie est froide : la charge peut être limitée.",
   "batteryHot": "La batterie est chaude : la charge peut être limitée.",
   "generatorRunning": "Groupe électrogène en marche",
+  "generator": "Groupe électrogène",
+  "generatorOn": "En marche",
   "voltageHigh": "{phase} est à {volts} : au-delà de {limit}, un onduleur limite sa puissance ou se coupe.",
   "fuseHigh": "{phase} tire {amps} sur un fusible principal de {fuse}.",
   "voltageToday": "Aujourd'hui {d} au-dessus de {limit} ; maximum {volts} sur {phase} à {time}.",

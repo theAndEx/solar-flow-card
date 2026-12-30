@@ -163,6 +163,8 @@
   "batteryCold": "De batterij is koud: opladen kan beperkt zijn.",
   "batteryHot": "De batterij is heet: opladen kan beperkt zijn.",
   "generatorRunning": "Generator draait",
+  "generator": "Generator",
+  "generatorOn": "Draait",
   "voltageHigh": "{phase} staat op {volts}: boven {limit} begrenst een omvormer zijn vermogen of schakelt hij uit.",
   "fuseHigh": "{phase} trekt {amps} van de hoofdzekering van {fuse}.",
   "voltageToday": "Vandaag {d} boven {limit}; hoogste {volts} op {phase} om {time}.",

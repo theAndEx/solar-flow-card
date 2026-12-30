@@ -163,6 +163,8 @@
   "batteryCold": "Die Batterie ist kalt: Das Laden kann eingeschränkt sein.",
   "batteryHot": "Die Batterie ist heiß: Das Laden kann eingeschränkt sein.",
   "generatorRunning": "Generator läuft",
+  "generator": "Generator",
+  "generatorOn": "Läuft",
   "voltageHigh": "{phase} liegt bei {volts}: über {limit} regelt ein Wechselrichter ab oder schaltet sich aus.",
   "fuseHigh": "{phase} zieht {amps} von {fuse} Hauptsicherung.",
   "voltageToday": "Heute {d} über {limit}; höchster Wert {volts} auf {phase} um {time}.",

@@ -163,6 +163,8 @@
   "batteryCold": "Bateria jest zimna: ładowanie może być ograniczone.",
   "batteryHot": "Bateria jest gorąca: ładowanie może być ograniczone.",
   "generatorRunning": "Agregat pracuje",
+  "generator": "Agregat",
+  "generatorOn": "Pracuje",
   "voltageHigh": "{phase} ma {volts}: powyżej {limit} falownik ogranicza moc albo się wyłącza.",
   "fuseHigh": "{phase} pobiera {amps} z {fuse} zabezpieczenia głównego.",
   "voltageToday": "Dziś {d} powyżej {limit}; najwyżej {volts} na {phase} o {time}.",

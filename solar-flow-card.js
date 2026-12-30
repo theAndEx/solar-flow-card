@@ -279,6 +279,8 @@ const TRANSLATIONS = {
     "batteryCold": "The battery is cold: charging may be limited.",
     "batteryHot": "The battery is hot: charging may be limited.",
     "generatorRunning": "Generator running",
+    "generator": "Generator",
+    "generatorOn": "Running",
     "voltageHigh": "{phase} is at {volts}: above {limit} an inverter limits its power or switches off.",
     "fuseHigh": "{phase} draws {amps} of the {fuse} main fuse.",
     "voltageToday": "Today {d} above {limit}; highest {volts} on {phase} at {time}.",
@@ -1064,6 +1066,8 @@ const TRANSLATIONS = {
     "batteryCold": "Die Batterie ist kalt: Das Laden kann eingeschränkt sein.",
     "batteryHot": "Die Batterie ist heiß: Das Laden kann eingeschränkt sein.",
     "generatorRunning": "Generator läuft",
+    "generator": "Generator",
+    "generatorOn": "Läuft",
     "voltageHigh": "{phase} liegt bei {volts}: über {limit} regelt ein Wechselrichter ab oder schaltet sich aus.",
     "fuseHigh": "{phase} zieht {amps} von {fuse} Hauptsicherung.",
     "voltageToday": "Heute {d} über {limit}; höchster Wert {volts} auf {phase} um {time}.",
@@ -1849,6 +1853,8 @@ const TRANSLATIONS = {
     "batteryCold": "La batería está fría: la carga puede estar limitada.",
     "batteryHot": "La batería está caliente: la carga puede estar limitada.",
     "generatorRunning": "Generador en marcha",
+    "generator": "Generador",
+    "generatorOn": "En marcha",
     "voltageHigh": "{phase} está a {volts}: por encima de {limit}, un inversor limita su potencia o se desconecta.",
     "fuseHigh": "{phase} consume {amps} del fusible principal de {fuse}.",
     "voltageToday": "Hoy {d} por encima de {limit}; máximo de {volts} en {phase} a las {time}.",
@@ -2634,6 +2640,8 @@ const TRANSLATIONS = {
     "batteryCold": "La batterie est froide : la charge peut être limitée.",
     "batteryHot": "La batterie est chaude : la charge peut être limitée.",
     "generatorRunning": "Groupe électrogène en marche",
+    "generator": "Groupe électrogène",
+    "generatorOn": "En marche",
     "voltageHigh": "{phase} est à {volts} : au-delà de {limit}, un onduleur limite sa puissance ou se coupe.",
     "fuseHigh": "{phase} tire {amps} sur un fusible principal de {fuse}.",
     "voltageToday": "Aujourd'hui {d} au-dessus de {limit} ; maximum {volts} sur {phase} à {time}.",
@@ -3419,6 +3427,8 @@ const TRANSLATIONS = {
     "batteryCold": "La batteria è fredda: la carica potrebbe essere limitata.",
     "batteryHot": "La batteria è calda: la carica potrebbe essere limitata.",
     "generatorRunning": "Generatore in funzione",
+    "generator": "Generatore",
+    "generatorOn": "In funzione",
     "voltageHigh": "{phase} è a {volts}: oltre {limit} un inverter limita la potenza o si spegne.",
     "fuseHigh": "{phase} assorbe {amps} del fusibile principale da {fuse}.",
     "voltageToday": "Oggi {d} oltre {limit}; massimo {volts} su {phase} alle {time}.",
@@ -4204,6 +4214,8 @@ const TRANSLATIONS = {
     "batteryCold": "De batterij is koud: opladen kan beperkt zijn.",
     "batteryHot": "De batterij is heet: opladen kan beperkt zijn.",
     "generatorRunning": "Generator draait",
+    "generator": "Generator",
+    "generatorOn": "Draait",
     "voltageHigh": "{phase} staat op {volts}: boven {limit} begrenst een omvormer zijn vermogen of schakelt hij uit.",
     "fuseHigh": "{phase} trekt {amps} van de hoofdzekering van {fuse}.",
     "voltageToday": "Vandaag {d} boven {limit}; hoogste {volts} op {phase} om {time}.",
@@ -4989,6 +5001,8 @@ const TRANSLATIONS = {
     "batteryCold": "Bateria jest zimna: ładowanie może być ograniczone.",
     "batteryHot": "Bateria jest gorąca: ładowanie może być ograniczone.",
     "generatorRunning": "Agregat pracuje",
+    "generator": "Agregat",
+    "generatorOn": "Pracuje",
     "voltageHigh": "{phase} ma {volts}: powyżej {limit} falownik ogranicza moc albo się wyłącza.",
     "fuseHigh": "{phase} pobiera {amps} z {fuse} zabezpieczenia głównego.",
     "voltageToday": "Dziś {d} powyżej {limit}; najwyżej {volts} na {phase} o {time}.",
@@ -5774,6 +5788,8 @@ const TRANSLATIONS = {
     "batteryCold": "A bateria está fria: o carregamento pode estar limitado.",
     "batteryHot": "A bateria está quente: o carregamento pode estar limitado.",
     "generatorRunning": "Gerador a funcionar",
+    "generator": "Gerador",
+    "generatorOn": "A funcionar",
     "voltageHigh": "{phase} está a {volts}: acima de {limit} um inversor limita a potência ou desliga-se.",
     "fuseHigh": "{phase} consome {amps} do fusível principal de {fuse}.",
     "voltageToday": "Hoje {d} acima de {limit}; máximo {volts} em {phase} às {time}.",
@@ -11768,6 +11784,8 @@ function renderExpanse(m) {
     return `<i class="${from < soc ? "on" : ""} ${from < minSoc ? "reserve" : ""}"></i>`;
   }).join("");
   const f = m.forecast;
+  // A running generator takes the free top-left slot when there is no solar.
+  const gen = !m.config.showSolar && m.system?.generator ? m.system.generator : null;
   const code = String(m.station || "").replace(/\D/g, "").slice(-4).padStart(4, "0");
   return `
     <div class="exp-grid"></div>
@@ -11784,6 +11802,7 @@ function renderExpanse(m) {
         </g>
         <g fill="none" stroke-linecap="round">
           ${m.config.showSolar ? flowPath("M150 72 Q218 72 222 140", live.solarActive, false, "pv") : ""}
+          ${gen ? flowPath("M150 72 Q218 72 222 140", true, false, "gen") : ""}
           ${flowPath("M330 72 Q262 72 258 140", live.importActive || live.exportActive, live.exportActive, "grid")}
           ${m.config.showBattery ? flowPath("M150 258 Q218 258 222 190", live.chargeActive || live.dischargeActive, live.chargeActive, "battery") : ""}
           ${flowPath("M330 258 Q262 258 258 190", live.loadActive, true, "load")}
@@ -11796,6 +11815,7 @@ function renderExpanse(m) {
       </svg>
       <button class="exp-core" style="${pos(240, 165)}" data-action="inverter" title="${escapeHtml(t.inverterDetails)}"></button>
       ${m.config.showSolar ? box("pv", 92, 72, "SOL-01", t.solar, formatPower(live.solar, locale), pvForecastNote(m) || (live.solarActive ? "" : t.idle), entityAttr(m.ids.live.solar)) : ""}
+      ${gen ? box("gen", 92, 72, "GEN-05", t.generator, formatPower(gen.power, locale), t.generatorOn, entityAttr(gen.entityId)) : ""}
       ${box("grid", 388, 72, "GRD-02", t.grid, formatPower(gridValue, locale), gridStatus(m), entityAttr(gridEntityId(m)))}
       ${!m.config.showBattery ? "" : box("battery", 92, 258, "BAT-03", t.battery, formatPower(batteryFlow, locale), batteryStatus(m), entityAttr(batteryEntityId(m)))}
       ${box("load", 388, 258, "HAB-04", t.home, formatPower(live.load, locale), "", entityAttr(m.ids.live.load))}
@@ -13607,6 +13627,7 @@ const BASE_CSS = `
   .sfc-flow.rev { animation-direction: reverse; }
   .sfc-flow.pv { stroke: var(--sfc-pv); } .sfc-flow.load { stroke: var(--sfc-load); }
   .sfc-flow.battery { stroke: var(--sfc-battery); } .sfc-flow.grid { stroke: var(--sfc-grid); }
+  .sfc-flow.gen { stroke: var(--sfc-gen, var(--sfc-pv)); }
   /* A fixed distance (no var() inside keyframes, which Chromium does not
      interpolate). 180 is a whole number of dash periods for every theme's
      pattern (10, 12, 18); --sfc-dash-time sets the speed. */
@@ -14289,7 +14310,7 @@ const THEME_CSS = {
     .exp-box::before, .exp-box::after { content: ""; position: absolute; width: 9px; height: 9px; border: 1px solid var(--c); }
     .exp-box::before { right: 0; top: 0; border-left: 0; border-bottom: 0; }
     .exp-box::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
-    .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); }
+    .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); } .exp-box.gen { --c: var(--sfc-gen, var(--sfc-pv)); }
     .exp-code { color: var(--c); font: 10px var(--sfc-num-font); letter-spacing: .14em; }
     .exp-box small { color: var(--sfc-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
     .exp-box b { font: 400 clamp(17px, 4.6cqw, 23px)/1.1 var(--sfc-num-font); color: var(--sfc-text); white-space: nowrap; }

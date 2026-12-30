@@ -163,6 +163,8 @@
   "batteryCold": "La batteria è fredda: la carica potrebbe essere limitata.",
   "batteryHot": "La batteria è calda: la carica potrebbe essere limitata.",
   "generatorRunning": "Generatore in funzione",
+  "generator": "Generatore",
+  "generatorOn": "In funzione",
   "voltageHigh": "{phase} è a {volts}: oltre {limit} un inverter limita la potenza o si spegne.",
   "fuseHigh": "{phase} assorbe {amps} del fusibile principale da {fuse}.",
   "voltageToday": "Oggi {d} oltre {limit}; massimo {volts} su {phase} alle {time}.",

@@ -868,6 +868,8 @@ function renderExpanse(m) {
     return `<i class="${from < soc ? "on" : ""} ${from < minSoc ? "reserve" : ""}"></i>`;
   }).join("");
   const f = m.forecast;
+  // A running generator takes the free top-left slot when there is no solar.
+  const gen = !m.config.showSolar && m.system?.generator ? m.system.generator : null;
   const code = String(m.station || "").replace(/\D/g, "").slice(-4).padStart(4, "0");
   return `
     <div class="exp-grid"></div>
@@ -884,6 +886,7 @@ function renderExpanse(m) {
         </g>
         <g fill="none" stroke-linecap="round">
           ${m.config.showSolar ? flowPath("M150 72 Q218 72 222 140", live.solarActive, false, "pv") : ""}
+          ${gen ? flowPath("M150 72 Q218 72 222 140", true, false, "gen") : ""}
           ${flowPath("M330 72 Q262 72 258 140", live.importActive || live.exportActive, live.exportActive, "grid")}
           ${m.config.showBattery ? flowPath("M150 258 Q218 258 222 190", live.chargeActive || live.dischargeActive, live.chargeActive, "battery") : ""}
           ${flowPath("M330 258 Q262 258 258 190", live.loadActive, true, "load")}
@@ -896,6 +899,7 @@ function renderExpanse(m) {
       </svg>
       <button class="exp-core" style="${pos(240, 165)}" data-action="inverter" title="${escapeHtml(t.inverterDetails)}"></button>
       ${m.config.showSolar ? box("pv", 92, 72, "SOL-01", t.solar, formatPower(live.solar, locale), pvForecastNote(m) || (live.solarActive ? "" : t.idle), entityAttr(m.ids.live.solar)) : ""}
+      ${gen ? box("gen", 92, 72, "GEN-05", t.generator, formatPower(gen.power, locale), t.generatorOn, entityAttr(gen.entityId)) : ""}
       ${box("grid", 388, 72, "GRD-02", t.grid, formatPower(gridValue, locale), gridStatus(m), entityAttr(gridEntityId(m)))}
       ${!m.config.showBattery ? "" : box("battery", 92, 258, "BAT-03", t.battery, formatPower(batteryFlow, locale), batteryStatus(m), entityAttr(batteryEntityId(m)))}
       ${box("load", 388, 258, "HAB-04", t.home, formatPower(live.load, locale), "", entityAttr(m.ids.live.load))}

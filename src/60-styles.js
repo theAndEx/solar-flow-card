@@ -430,6 +430,7 @@ const BASE_CSS = `
   .sfc-flow.rev { animation-direction: reverse; }
   .sfc-flow.pv { stroke: var(--sfc-pv); } .sfc-flow.load { stroke: var(--sfc-load); }
   .sfc-flow.battery { stroke: var(--sfc-battery); } .sfc-flow.grid { stroke: var(--sfc-grid); }
+  .sfc-flow.gen { stroke: var(--sfc-gen, var(--sfc-pv)); }
   /* A fixed distance (no var() inside keyframes, which Chromium does not
      interpolate). 180 is a whole number of dash periods for every theme's
      pattern (10, 12, 18); --sfc-dash-time sets the speed. */
@@ -1112,7 +1113,7 @@ const THEME_CSS = {
     .exp-box::before, .exp-box::after { content: ""; position: absolute; width: 9px; height: 9px; border: 1px solid var(--c); }
     .exp-box::before { right: 0; top: 0; border-left: 0; border-bottom: 0; }
     .exp-box::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
-    .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); }
+    .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); } .exp-box.gen { --c: var(--sfc-gen, var(--sfc-pv)); }
     .exp-code { color: var(--c); font: 10px var(--sfc-num-font); letter-spacing: .14em; }
     .exp-box small { color: var(--sfc-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
     .exp-box b { font: 400 clamp(17px, 4.6cqw, 23px)/1.1 var(--sfc-num-font); color: var(--sfc-text); white-space: nowrap; }
