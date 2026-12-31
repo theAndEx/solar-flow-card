@@ -876,7 +876,7 @@ function renderExpanse(m) {
     const bars = gen.phases.length >= 2 ? `<span class="exp-gph">${gen.phases.map((p) => {
       const share = clamp((p.power / limit) * 100, 0, 100);
       const level = !gen.phaseLimit ? "" : share >= 92 ? "bad" : share >= 80 ? "warn" : "ok";
-      return `<i class="${level}" title="L${p.n}"><u style="width:${share.toFixed(0)}%"></u><s>L${p.n} ${escapeHtml(formatNumber(p.power / 1000, locale, 1))}</s></i>`;
+      return `<i class="${level}" title="L${p.n}"><u style="--w:${share.toFixed(0)}%"></u><s>L${p.n} ${escapeHtml(formatNumber(p.power / 1000, locale, 1))}</s></i>`;
     }).join("")}</span>` : "";
     return `
     <button class="exp-box gen" style="${pos(92, 72)}" ${entityAttr(gen.entityId)}>

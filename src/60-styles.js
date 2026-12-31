@@ -1116,9 +1116,9 @@ const THEME_CSS = {
     .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); } .exp-box.gen { --c: var(--sfc-gen, var(--sfc-pv)); }
     .exp-gph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; margin-top: 3px; }
     .exp-gph i { display: grid; gap: 2px; font-style: normal; min-width: 0; }
-    .exp-gph u { display: block; height: 3px; background: var(--sfc-battery); box-shadow: 0 0 0 1px rgba(170,210,225,.12); }
-    .exp-gph i.warn u { background: #ffb347; } .exp-gph i.bad u { background: var(--sfc-bad, #f0524a); }
-    .exp-gph i:not(.ok):not(.warn):not(.bad) u { background: var(--c); }
+    .exp-gph u { --f: var(--sfc-battery); display: block; height: 4px; background: linear-gradient(90deg, var(--f) 0 var(--w, 0%), rgba(170,210,225,.16) var(--w, 0%) 100%); }
+    .exp-gph i.warn u { --f: #ffb347; } .exp-gph i.bad u { --f: var(--sfc-bad, #f0524a); }
+    .exp-gph i:not(.ok):not(.warn):not(.bad) u { --f: var(--c); }
     .exp-gph s { text-decoration: none; color: var(--sfc-muted); font: 9px/1.1 var(--sfc-num-font); white-space: nowrap; overflow: hidden; }
     .exp-gph i.bad s { color: var(--sfc-bad, #f0524a); }
     .exp-code { color: var(--c); font: 10px var(--sfc-num-font); letter-spacing: .14em; }
