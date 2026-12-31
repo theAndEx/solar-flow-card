@@ -868,11 +868,16 @@ function renderExpanse(m) {
     return `<i class="${from < soc ? "on" : ""} ${from < minSoc ? "reserve" : ""}"></i>`;
   }).join("");
   const f = m.forecast;
-  // A running generator takes the free top-left slot when there is no solar.
+  // The generator takes the free top-left slot when there is no solar, running or not (as the grid does).
   const gen = !m.config.showSolar && m.system?.generator ? m.system.generator : null;
   // Its phases as small bars against the limit per phase (amber from 80 %, red from 92 %).
   const genBox = () => {
     const limit = gen.phaseLimit || Math.max(1, ...gen.phases.map((p) => p.power));
+    if (!gen.active) return `
+    <button class="exp-box gen off" style="${pos(92, 72)}" ${entityAttr(gen.entityId)}>
+      <span class="exp-code">GEN-05</span><small>${escapeHtml(t.generator)}</small>
+      <b>${escapeHtml(formatPower(0, locale))}</b><em>${escapeHtml(t.idle)}</em>
+    </button>`;
     const bars = gen.phases.length >= 2 ? `<span class="exp-gph">${gen.phases.map((p) => {
       const share = clamp((p.power / limit) * 100, 0, 100);
       const level = !gen.phaseLimit ? "" : share >= 94 ? "bad" : share >= 80 ? "warn" : "ok";
@@ -900,7 +905,7 @@ function renderExpanse(m) {
         </g>
         <g fill="none" stroke-linecap="round">
           ${m.config.showSolar ? flowPath("M150 72 Q218 72 222 140", live.solarActive, false, "pv") : ""}
-          ${gen ? flowPath("M150 72 Q218 72 222 140", true, false, "gen") : ""}
+          ${gen ? flowPath("M150 72 Q218 72 222 140", gen.active, false, "gen") : ""}
           ${flowPath("M330 72 Q262 72 258 140", live.importActive || live.exportActive, live.exportActive, "grid")}
           ${m.config.showBattery ? flowPath("M150 258 Q218 258 222 190", live.chargeActive || live.dischargeActive, live.chargeActive, "battery") : ""}
           ${flowPath("M330 258 Q262 258 258 190", live.loadActive, true, "load")}

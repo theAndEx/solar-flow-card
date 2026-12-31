@@ -1114,6 +1114,7 @@ const THEME_CSS = {
     .exp-box::before { right: 0; top: 0; border-left: 0; border-bottom: 0; }
     .exp-box::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
     .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); } .exp-box.gen { --c: var(--sfc-gen, var(--sfc-pv)); }
+    .exp-box.gen.off { --c: rgba(170, 210, 225, .45); }
     .exp-gph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; margin-top: 3px; }
     .exp-gph i { display: grid; gap: 2px; font-style: normal; min-width: 0; }
     .exp-gph u { --f: var(--sfc-battery); display: block; height: 4px; background: linear-gradient(90deg, var(--f) 0 var(--w, 0%), rgba(170,210,225,.16) var(--w, 0%) 100%); }

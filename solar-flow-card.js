@@ -8963,7 +8963,9 @@ function systemData(hass, resolved, config, baseline) {
     ].filter(([, entry, value]) => entry && isNum(value)).map(([kind, entry, value, unit]) => ({ kind, entityId: entry.entityId, value, unit })),
     batteryTemp,
     batteryWarn: isNum(batteryTemp) ? (batteryTemp < BATTERY_COLD ? "cold" : batteryTemp > BATTERY_HOT ? "hot" : null) : null,
-    generator: isNum(generator) && generator > ACTIVE_W ? {
+    // Present whenever its entity reads a number; `active` while it delivers power.
+    generator: isNum(generator) ? {
+      active: generator > ACTIVE_W,
       power: generator,
       entityId: found.generator.entityId,
       // Power per phase and the generator's limit per phase (generator_phase_limit, W)
@@ -9009,7 +9011,7 @@ function systemData(hass, resolved, config, baseline) {
       : positiveNumber(config.inverter_power_rating) ? positiveNumber(config.inverter_power_rating) * 1000 : data.inverter?.rated ?? null;
     data.inverter = { power, rated: total, share: total ? clamp((Math.abs(power) / total) * 100, 0, 100) : null, entityId: data.inverters[0].entityId };
   }
-  return data.phases || data.inverter || data.battery.length || data.generator || data.inverters.length ? data : null;
+  return data.phases || data.inverter || data.battery.length || data.generator?.active || data.inverters.length ? data : null;
 }
 
 // `custom_sections:` sections of the user's own: a title and any sensors,
@@ -10349,7 +10351,7 @@ function systemHtml(m) {
         <small>${escapeHtml(labels[r.kind])}</small>
         <b>${escapeHtml(`${formatNumber(r.value, locale, 1)} ${r.unit}`)}</b>
       </button>`),
-    data.generator && `
+    data.generator?.active && `
       <button class="sfc-meter generator on" ${attr(data.generator.entityId)}>
         <small>${escapeHtml(t.generatorRunning)}</small>
         <b>${escapeHtml(formatPower(data.generator.power, locale))}</b>
@@ -11809,11 +11811,16 @@ function renderExpanse(m) {
     return `<i class="${from < soc ? "on" : ""} ${from < minSoc ? "reserve" : ""}"></i>`;
   }).join("");
   const f = m.forecast;
-  // A running generator takes the free top-left slot when there is no solar.
+  // The generator takes the free top-left slot when there is no solar, running or not (as the grid does).
   const gen = !m.config.showSolar && m.system?.generator ? m.system.generator : null;
   // Its phases as small bars against the limit per phase (amber from 80 %, red from 92 %).
   const genBox = () => {
     const limit = gen.phaseLimit || Math.max(1, ...gen.phases.map((p) => p.power));
+    if (!gen.active) return `
+    <button class="exp-box gen off" style="${pos(92, 72)}" ${entityAttr(gen.entityId)}>
+      <span class="exp-code">GEN-05</span><small>${escapeHtml(t.generator)}</small>
+      <b>${escapeHtml(formatPower(0, locale))}</b><em>${escapeHtml(t.idle)}</em>
+    </button>`;
     const bars = gen.phases.length >= 2 ? `<span class="exp-gph">${gen.phases.map((p) => {
       const share = clamp((p.power / limit) * 100, 0, 100);
       const level = !gen.phaseLimit ? "" : share >= 94 ? "bad" : share >= 80 ? "warn" : "ok";
@@ -11841,7 +11848,7 @@ function renderExpanse(m) {
         </g>
         <g fill="none" stroke-linecap="round">
           ${m.config.showSolar ? flowPath("M150 72 Q218 72 222 140", live.solarActive, false, "pv") : ""}
-          ${gen ? flowPath("M150 72 Q218 72 222 140", true, false, "gen") : ""}
+          ${gen ? flowPath("M150 72 Q218 72 222 140", gen.active, false, "gen") : ""}
           ${flowPath("M330 72 Q262 72 258 140", live.importActive || live.exportActive, live.exportActive, "grid")}
           ${m.config.showBattery ? flowPath("M150 258 Q218 258 222 190", live.chargeActive || live.dischargeActive, live.chargeActive, "battery") : ""}
           ${flowPath("M330 258 Q262 258 258 190", live.loadActive, true, "load")}
@@ -14350,6 +14357,7 @@ const THEME_CSS = {
     .exp-box::before { right: 0; top: 0; border-left: 0; border-bottom: 0; }
     .exp-box::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
     .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); } .exp-box.gen { --c: var(--sfc-gen, var(--sfc-pv)); }
+    .exp-box.gen.off { --c: rgba(170, 210, 225, .45); }
     .exp-gph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; margin-top: 3px; }
     .exp-gph i { display: grid; gap: 2px; font-style: normal; min-width: 0; }
     .exp-gph u { --f: var(--sfc-battery); display: block; height: 4px; background: linear-gradient(90deg, var(--f) 0 var(--w, 0%), rgba(170,210,225,.16) var(--w, 0%) 100%); }

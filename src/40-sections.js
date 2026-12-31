@@ -823,7 +823,7 @@ function systemHtml(m) {
         <small>${escapeHtml(labels[r.kind])}</small>
         <b>${escapeHtml(`${formatNumber(r.value, locale, 1)} ${r.unit}`)}</b>
       </button>`),
-    data.generator && `
+    data.generator?.active && `
       <button class="sfc-meter generator on" ${attr(data.generator.entityId)}>
         <small>${escapeHtml(t.generatorRunning)}</small>
         <b>${escapeHtml(formatPower(data.generator.power, locale))}</b>

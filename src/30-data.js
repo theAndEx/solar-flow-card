@@ -2118,7 +2118,9 @@ function systemData(hass, resolved, config, baseline) {
     ].filter(([, entry, value]) => entry && isNum(value)).map(([kind, entry, value, unit]) => ({ kind, entityId: entry.entityId, value, unit })),
     batteryTemp,
     batteryWarn: isNum(batteryTemp) ? (batteryTemp < BATTERY_COLD ? "cold" : batteryTemp > BATTERY_HOT ? "hot" : null) : null,
-    generator: isNum(generator) && generator > ACTIVE_W ? {
+    // Present whenever its entity reads a number; `active` while it delivers power.
+    generator: isNum(generator) ? {
+      active: generator > ACTIVE_W,
       power: generator,
       entityId: found.generator.entityId,
       // Power per phase and the generator's limit per phase (generator_phase_limit, W)
@@ -2164,7 +2166,7 @@ function systemData(hass, resolved, config, baseline) {
       : positiveNumber(config.inverter_power_rating) ? positiveNumber(config.inverter_power_rating) * 1000 : data.inverter?.rated ?? null;
     data.inverter = { power, rated: total, share: total ? clamp((Math.abs(power) / total) * 100, 0, 100) : null, entityId: data.inverters[0].entityId };
   }
-  return data.phases || data.inverter || data.battery.length || data.generator || data.inverters.length ? data : null;
+  return data.phases || data.inverter || data.battery.length || data.generator?.active || data.inverters.length ? data : null;
 }
 
 // `custom_sections:` sections of the user's own: a title and any sensors,
