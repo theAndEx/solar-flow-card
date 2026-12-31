@@ -9,6 +9,7 @@ const EDITOR_NUMBERS = [
   ["panel_strings", "editorPanelStrings", "1"],
   ["main_fuse", "editorMainFuse", "1"],
   ["voltage_limit", "editorVoltageLimit", "1"],
+  ["generator_phase_limit", "editorGenPhaseLimit", "100"],
 ];
 const EDITOR_PRICES = [
   ["price_import", "editorPriceImport", "0.01"],
@@ -58,7 +59,7 @@ function editorEntityGroups(t) {
     ["live", named(["solar_power", "load_power", "grid_power", "grid_import_power", "grid_export_power", "battery_power", "battery_charge_power", "battery_discharge_power", "battery_soc"])],
     ["energy", named(["solar_energy", "load_energy", "grid_import_energy", "grid_export_energy", "battery_charge_energy", "battery_discharge_energy"])],
     ["system", [...phases("load_power", t.editorPhaseLoad), ...phases("grid_power", t.editorPhaseGrid), ...phases("grid_voltage", t.editorPhaseVoltage),
-      ...named(["inverter_power", "inverter_rated_power", "battery_temperature", "battery_voltage", "battery_current", "generator_power", "grid_status"])]],
+      ...named(["inverter_power", "inverter_rated_power", "battery_temperature", "battery_voltage", "battery_current", "generator_power", "grid_status"]), ...phases("generator_power", t.editorPhaseGen)]],
     ["strings", strings],
   ];
 }

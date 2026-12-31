@@ -1978,6 +1978,9 @@ const SYSTEM_METRICS = {
   inverterPower: { key: "inverter_power", deye: ["TotalInverterOutputPower"] },
   ratedPower: { key: "inverter_rated_power", deye: ["RatedPower"] },
   generator: { key: "generator_power", deye: ["TotalGeneratorPower", "GeneratorActivePower"] },
+  genL1: { key: "generator_power_l1", deye: ["GeneratorPowerL1", "GenPowerL1"] },
+  genL2: { key: "generator_power_l2", deye: ["GeneratorPowerL2", "GenPowerL2"] },
+  genL3: { key: "generator_power_l3", deye: ["GeneratorPowerL3", "GenPowerL3"] },
 };
 // Battery temperatures outside this range limit charging on most LiFePO4 packs.
 const BATTERY_COLD = 10;
@@ -2115,7 +2118,13 @@ function systemData(hass, resolved, config, baseline) {
     ].filter(([, entry, value]) => entry && isNum(value)).map(([kind, entry, value, unit]) => ({ kind, entityId: entry.entityId, value, unit })),
     batteryTemp,
     batteryWarn: isNum(batteryTemp) ? (batteryTemp < BATTERY_COLD ? "cold" : batteryTemp > BATTERY_HOT ? "hot" : null) : null,
-    generator: isNum(generator) && generator > ACTIVE_W ? { power: generator, entityId: found.generator.entityId } : null,
+    generator: isNum(generator) && generator > ACTIVE_W ? {
+      power: generator,
+      entityId: found.generator.entityId,
+      // Power per phase and the generator's limit per phase (generator_phase_limit, W)
+      phases: [1, 2, 3].map((n) => ({ n, power: watts(`genL${n}`), entityId: found[`genL${n}`]?.entityId || null })).filter((p) => isNum(p.power)),
+      phaseLimit: positiveNumber(config.generator_phase_limit),
+    } : null,
   };
   // Grid guard: phases above the voltage limit, and each phase's current
   // against the main fuse (from its grid power and voltage).

@@ -870,6 +870,20 @@ function renderExpanse(m) {
   const f = m.forecast;
   // A running generator takes the free top-left slot when there is no solar.
   const gen = !m.config.showSolar && m.system?.generator ? m.system.generator : null;
+  // Its phases as small bars against the limit per phase (amber from 80 %, red from 92 %).
+  const genBox = () => {
+    const limit = gen.phaseLimit || Math.max(1, ...gen.phases.map((p) => p.power));
+    const bars = gen.phases.length >= 2 ? `<span class="exp-gph">${gen.phases.map((p) => {
+      const share = clamp((p.power / limit) * 100, 0, 100);
+      const level = !gen.phaseLimit ? "" : share >= 92 ? "bad" : share >= 80 ? "warn" : "ok";
+      return `<i class="${level}" title="L${p.n}"><u style="width:${share.toFixed(0)}%"></u><s>L${p.n} ${escapeHtml(formatNumber(p.power / 1000, locale, 1))}</s></i>`;
+    }).join("")}</span>` : "";
+    return `
+    <button class="exp-box gen" style="${pos(92, 72)}" ${entityAttr(gen.entityId)}>
+      <span class="exp-code">GEN-05</span><small>${escapeHtml(t.generator)}</small>
+      <b>${escapeHtml(formatPower(gen.power, locale))}</b>${bars || `<em>${escapeHtml(t.generatorOn)}</em>`}
+    </button>`;
+  };
   const code = String(m.station || "").replace(/\D/g, "").slice(-4).padStart(4, "0");
   return `
     <div class="exp-grid"></div>
@@ -899,7 +913,7 @@ function renderExpanse(m) {
       </svg>
       <button class="exp-core" style="${pos(240, 165)}" data-action="inverter" title="${escapeHtml(t.inverterDetails)}"></button>
       ${m.config.showSolar ? box("pv", 92, 72, "SOL-01", t.solar, formatPower(live.solar, locale), pvForecastNote(m) || (live.solarActive ? "" : t.idle), entityAttr(m.ids.live.solar)) : ""}
-      ${gen ? box("gen", 92, 72, "GEN-05", t.generator, formatPower(gen.power, locale), t.generatorOn, entityAttr(gen.entityId)) : ""}
+      ${gen ? genBox() : ""}
       ${box("grid", 388, 72, "GRD-02", t.grid, formatPower(gridValue, locale), gridStatus(m), entityAttr(gridEntityId(m)))}
       ${!m.config.showBattery ? "" : box("battery", 92, 258, "BAT-03", t.battery, formatPower(batteryFlow, locale), batteryStatus(m), entityAttr(batteryEntityId(m)))}
       ${box("load", 388, 258, "HAB-04", t.home, formatPower(live.load, locale), "", entityAttr(m.ids.live.load))}

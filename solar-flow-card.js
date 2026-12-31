@@ -341,6 +341,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Inverter rated power (kW)",
     "editorMainFuse": "Main fuse per phase (A)",
     "editorVoltageLimit": "Voltage limit (V, default 253)",
+    "editorGenPhaseLimit": "Generator limit per phase (W)",
     "editorPriceImport": "Import price per kWh",
     "editorPriceExport": "Export price per kWh",
     "editorCurrency": "Currency",
@@ -620,6 +621,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Home {n}",
     "editorPhaseGrid": "Grid {n}",
     "editorPhaseVoltage": "Voltage {n}",
+    "editorPhaseGen": "Generator {n}",
     "editorPhaseName": "Name of {n}",
     "editorGridOffStates": "States meaning the grid is down (optional, comma-separated)",
     "editorStringPower": "PV{n} power",
@@ -1128,6 +1130,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Wechselrichter-Nennleistung (kW)",
     "editorMainFuse": "Hauptsicherung je Phase (A)",
     "editorVoltageLimit": "Spannungsgrenze (V, Standard 253)",
+    "editorGenPhaseLimit": "Generatorgrenze pro Phase (W)",
     "editorPriceImport": "Bezugspreis pro kWh",
     "editorPriceExport": "Einspeisepreis pro kWh",
     "editorCurrency": "Währung",
@@ -1407,6 +1410,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Haus {n}",
     "editorPhaseGrid": "Netz {n}",
     "editorPhaseVoltage": "Spannung {n}",
+    "editorPhaseGen": "Generator {n}",
     "editorPhaseName": "Name von {n}",
     "editorGridOffStates": "Zustände für „Netz aus“ (optional, durch Kommas getrennt)",
     "editorStringPower": "PV{n} Leistung",
@@ -1915,6 +1919,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Potencia nominal del inversor (kW)",
     "editorMainFuse": "Fusible principal por fase (A)",
     "editorVoltageLimit": "Límite de tensión (V, por defecto 253)",
+    "editorGenPhaseLimit": "Límite del generador por fase (W)",
     "editorPriceImport": "Precio de compra por kWh",
     "editorPriceExport": "Precio de venta por kWh",
     "editorCurrency": "Moneda",
@@ -2194,6 +2199,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Casa {n}",
     "editorPhaseGrid": "Red {n}",
     "editorPhaseVoltage": "Tensión {n}",
+    "editorPhaseGen": "Generador {n}",
     "editorPhaseName": "Nombre de {n}",
     "editorGridOffStates": "Estados que indican que no hay red (opcional, separados por comas)",
     "editorStringPower": "Potencia PV{n}",
@@ -2702,6 +2708,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Puissance nominale de l'onduleur (kW)",
     "editorMainFuse": "Fusible principal par phase (A)",
     "editorVoltageLimit": "Limite de tension (V, 253 par défaut)",
+    "editorGenPhaseLimit": "Limite du groupe par phase (W)",
     "editorPriceImport": "Prix d'achat par kWh",
     "editorPriceExport": "Prix de vente par kWh",
     "editorCurrency": "Devise",
@@ -2981,6 +2988,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Maison {n}",
     "editorPhaseGrid": "Réseau {n}",
     "editorPhaseVoltage": "Tension {n}",
+    "editorPhaseGen": "Groupe {n}",
     "editorPhaseName": "Nom de {n}",
     "editorGridOffStates": "États signifiant que le réseau est coupé (facultatif, séparés par des virgules)",
     "editorStringPower": "Puissance PV{n}",
@@ -3489,6 +3497,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Potenza nominale dell'inverter (kW)",
     "editorMainFuse": "Fusibile principale per fase (A)",
     "editorVoltageLimit": "Limite di tensione (V, predefinito 253)",
+    "editorGenPhaseLimit": "Limite del generatore per fase (W)",
     "editorPriceImport": "Prezzo di acquisto per kWh",
     "editorPriceExport": "Prezzo di vendita per kWh",
     "editorCurrency": "Valuta",
@@ -3768,6 +3777,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Casa {n}",
     "editorPhaseGrid": "Rete {n}",
     "editorPhaseVoltage": "Tensione {n}",
+    "editorPhaseGen": "Generatore {n}",
     "editorPhaseName": "Nome di {n}",
     "editorGridOffStates": "Stati che indicano l'assenza di rete (facoltativo, separati da virgole)",
     "editorStringPower": "Potenza FV{n}",
@@ -4276,6 +4286,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Nominaal vermogen omvormer (kW)",
     "editorMainFuse": "Hoofdzekering per fase (A)",
     "editorVoltageLimit": "Spanningslimiet (V, standaard 253)",
+    "editorGenPhaseLimit": "Generatorlimiet per fase (W)",
     "editorPriceImport": "Inkoopprijs per kWh",
     "editorPriceExport": "Verkoopprijs per kWh",
     "editorCurrency": "Valuta",
@@ -4555,6 +4566,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Huis {n}",
     "editorPhaseGrid": "Net {n}",
     "editorPhaseVoltage": "Spanning {n}",
+    "editorPhaseGen": "Generator {n}",
     "editorPhaseName": "Naam van {n}",
     "editorGridOffStates": "Statussen die betekenen dat het net weg is (optioneel, gescheiden door komma's)",
     "editorStringPower": "PV{n} vermogen",
@@ -5063,6 +5075,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Moc znamionowa falownika (kW)",
     "editorMainFuse": "Zabezpieczenie główne na fazę (A)",
     "editorVoltageLimit": "Limit napięcia (V, domyślnie 253)",
+    "editorGenPhaseLimit": "Limit agregatu na fazę (W)",
     "editorPriceImport": "Cena zakupu za kWh",
     "editorPriceExport": "Cena sprzedaży za kWh",
     "editorCurrency": "Waluta",
@@ -5342,6 +5355,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Dom {n}",
     "editorPhaseGrid": "Sieć {n}",
     "editorPhaseVoltage": "Napięcie {n}",
+    "editorPhaseGen": "Agregat {n}",
     "editorPhaseName": "Nazwa {n}",
     "editorGridOffStates": "Stany oznaczające brak sieci (opcjonalnie, po przecinku)",
     "editorStringPower": "Moc PV{n}",
@@ -5850,6 +5864,7 @@ const TRANSLATIONS = {
     "editorInverterRating": "Potência nominal do inversor (kW)",
     "editorMainFuse": "Fusível principal por fase (A)",
     "editorVoltageLimit": "Limite de tensão (V, 253 por omissão)",
+    "editorGenPhaseLimit": "Limite do gerador por fase (W)",
     "editorPriceImport": "Preço de importação por kWh",
     "editorPriceExport": "Preço de exportação por kWh",
     "editorCurrency": "Moeda",
@@ -6129,6 +6144,7 @@ const TRANSLATIONS = {
     "editorPhaseLoad": "Casa {n}",
     "editorPhaseGrid": "Rede {n}",
     "editorPhaseVoltage": "Tensão {n}",
+    "editorPhaseGen": "Gerador {n}",
     "editorPhaseName": "Nome de {n}",
     "editorGridOffStates": "Estados que indicam falta de rede (opcional, separados por vírgulas)",
     "editorStringPower": "Potência FV{n}",
@@ -8807,6 +8823,9 @@ const SYSTEM_METRICS = {
   inverterPower: { key: "inverter_power", deye: ["TotalInverterOutputPower"] },
   ratedPower: { key: "inverter_rated_power", deye: ["RatedPower"] },
   generator: { key: "generator_power", deye: ["TotalGeneratorPower", "GeneratorActivePower"] },
+  genL1: { key: "generator_power_l1", deye: ["GeneratorPowerL1", "GenPowerL1"] },
+  genL2: { key: "generator_power_l2", deye: ["GeneratorPowerL2", "GenPowerL2"] },
+  genL3: { key: "generator_power_l3", deye: ["GeneratorPowerL3", "GenPowerL3"] },
 };
 // Battery temperatures outside this range limit charging on most LiFePO4 packs.
 const BATTERY_COLD = 10;
@@ -8944,7 +8963,13 @@ function systemData(hass, resolved, config, baseline) {
     ].filter(([, entry, value]) => entry && isNum(value)).map(([kind, entry, value, unit]) => ({ kind, entityId: entry.entityId, value, unit })),
     batteryTemp,
     batteryWarn: isNum(batteryTemp) ? (batteryTemp < BATTERY_COLD ? "cold" : batteryTemp > BATTERY_HOT ? "hot" : null) : null,
-    generator: isNum(generator) && generator > ACTIVE_W ? { power: generator, entityId: found.generator.entityId } : null,
+    generator: isNum(generator) && generator > ACTIVE_W ? {
+      power: generator,
+      entityId: found.generator.entityId,
+      // Power per phase and the generator's limit per phase (generator_phase_limit, W)
+      phases: [1, 2, 3].map((n) => ({ n, power: watts(`genL${n}`), entityId: found[`genL${n}`]?.entityId || null })).filter((p) => isNum(p.power)),
+      phaseLimit: positiveNumber(config.generator_phase_limit),
+    } : null,
   };
   // Grid guard: phases above the voltage limit, and each phase's current
   // against the main fuse (from its grid power and voltage).
@@ -11786,6 +11811,20 @@ function renderExpanse(m) {
   const f = m.forecast;
   // A running generator takes the free top-left slot when there is no solar.
   const gen = !m.config.showSolar && m.system?.generator ? m.system.generator : null;
+  // Its phases as small bars against the limit per phase (amber from 80 %, red from 92 %).
+  const genBox = () => {
+    const limit = gen.phaseLimit || Math.max(1, ...gen.phases.map((p) => p.power));
+    const bars = gen.phases.length >= 2 ? `<span class="exp-gph">${gen.phases.map((p) => {
+      const share = clamp((p.power / limit) * 100, 0, 100);
+      const level = !gen.phaseLimit ? "" : share >= 92 ? "bad" : share >= 80 ? "warn" : "ok";
+      return `<i class="${level}" title="L${p.n}"><u style="width:${share.toFixed(0)}%"></u><s>L${p.n} ${escapeHtml(formatNumber(p.power / 1000, locale, 1))}</s></i>`;
+    }).join("")}</span>` : "";
+    return `
+    <button class="exp-box gen" style="${pos(92, 72)}" ${entityAttr(gen.entityId)}>
+      <span class="exp-code">GEN-05</span><small>${escapeHtml(t.generator)}</small>
+      <b>${escapeHtml(formatPower(gen.power, locale))}</b>${bars || `<em>${escapeHtml(t.generatorOn)}</em>`}
+    </button>`;
+  };
   const code = String(m.station || "").replace(/\D/g, "").slice(-4).padStart(4, "0");
   return `
     <div class="exp-grid"></div>
@@ -11815,7 +11854,7 @@ function renderExpanse(m) {
       </svg>
       <button class="exp-core" style="${pos(240, 165)}" data-action="inverter" title="${escapeHtml(t.inverterDetails)}"></button>
       ${m.config.showSolar ? box("pv", 92, 72, "SOL-01", t.solar, formatPower(live.solar, locale), pvForecastNote(m) || (live.solarActive ? "" : t.idle), entityAttr(m.ids.live.solar)) : ""}
-      ${gen ? box("gen", 92, 72, "GEN-05", t.generator, formatPower(gen.power, locale), t.generatorOn, entityAttr(gen.entityId)) : ""}
+      ${gen ? genBox() : ""}
       ${box("grid", 388, 72, "GRD-02", t.grid, formatPower(gridValue, locale), gridStatus(m), entityAttr(gridEntityId(m)))}
       ${!m.config.showBattery ? "" : box("battery", 92, 258, "BAT-03", t.battery, formatPower(batteryFlow, locale), batteryStatus(m), entityAttr(batteryEntityId(m)))}
       ${box("load", 388, 258, "HAB-04", t.home, formatPower(live.load, locale), "", entityAttr(m.ids.live.load))}
@@ -14311,6 +14350,13 @@ const THEME_CSS = {
     .exp-box::before { right: 0; top: 0; border-left: 0; border-bottom: 0; }
     .exp-box::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
     .exp-box.pv { --c: var(--sfc-pv); } .exp-box.battery { --c: var(--sfc-battery); } .exp-box.grid { --c: var(--sfc-grid); } .exp-box.load { --c: var(--sfc-load); } .exp-box.gen { --c: var(--sfc-gen, var(--sfc-pv)); }
+    .exp-gph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; margin-top: 3px; }
+    .exp-gph i { display: grid; gap: 2px; font-style: normal; min-width: 0; }
+    .exp-gph u { display: block; height: 3px; background: var(--sfc-battery); box-shadow: 0 0 0 1px rgba(170,210,225,.12); }
+    .exp-gph i.warn u { background: #ffb347; } .exp-gph i.bad u { background: var(--sfc-bad, #f0524a); }
+    .exp-gph i:not(.ok):not(.warn):not(.bad) u { background: var(--c); }
+    .exp-gph s { text-decoration: none; color: var(--sfc-muted); font: 9px/1.1 var(--sfc-num-font); white-space: nowrap; overflow: hidden; }
+    .exp-gph i.bad s { color: var(--sfc-bad, #f0524a); }
     .exp-code { color: var(--c); font: 10px var(--sfc-num-font); letter-spacing: .14em; }
     .exp-box small { color: var(--sfc-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
     .exp-box b { font: 400 clamp(17px, 4.6cqw, 23px)/1.1 var(--sfc-num-font); color: var(--sfc-text); white-space: nowrap; }
@@ -16303,6 +16349,7 @@ const EDITOR_NUMBERS = [
   ["panel_strings", "editorPanelStrings", "1"],
   ["main_fuse", "editorMainFuse", "1"],
   ["voltage_limit", "editorVoltageLimit", "1"],
+  ["generator_phase_limit", "editorGenPhaseLimit", "100"],
 ];
 const EDITOR_PRICES = [
   ["price_import", "editorPriceImport", "0.01"],
@@ -16352,7 +16399,7 @@ function editorEntityGroups(t) {
     ["live", named(["solar_power", "load_power", "grid_power", "grid_import_power", "grid_export_power", "battery_power", "battery_charge_power", "battery_discharge_power", "battery_soc"])],
     ["energy", named(["solar_energy", "load_energy", "grid_import_energy", "grid_export_energy", "battery_charge_energy", "battery_discharge_energy"])],
     ["system", [...phases("load_power", t.editorPhaseLoad), ...phases("grid_power", t.editorPhaseGrid), ...phases("grid_voltage", t.editorPhaseVoltage),
-      ...named(["inverter_power", "inverter_rated_power", "battery_temperature", "battery_voltage", "battery_current", "generator_power", "grid_status"])]],
+      ...named(["inverter_power", "inverter_rated_power", "battery_temperature", "battery_voltage", "battery_current", "generator_power", "grid_status"]), ...phases("generator_power", t.editorPhaseGen)]],
     ["strings", strings],
   ];
 }
