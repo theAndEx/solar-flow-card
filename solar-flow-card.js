@@ -11813,7 +11813,16 @@ function renderExpanse(m) {
   const f = m.forecast;
   // The generator takes the free top-left slot when there is no solar, running or not (as the grid does).
   const gen = !m.config.showSolar && m.system?.generator ? m.system.generator : null;
-  // Its phases as small bars against the limit per phase (amber from 80 %, red from 92 %).
+  // Phases as small bars against a limit per phase (amber from 80 %, red from 94 %).
+  const phaseBars = (list, limit, hasLimit) => list.length >= 2 ? `<span class="exp-gph">${list.map((p) => {
+    const share = clamp((Math.abs(p.power) / limit) * 100, 0, 100);
+    const level = !hasLimit ? "" : share >= 94 ? "bad" : share >= 80 ? "warn" : "ok";
+    return `<i class="${level}" title="${escapeHtml(p.name)}"><u style="--w:${share.toFixed(0)}%"></u><s>${escapeHtml(p.name)} ${escapeHtml(formatNumber(Math.abs(p.power) / 1000, locale, 1))}</s></i>`;
+  }).join("")}</span>` : "";
+  // The home's consumption per phase, against the main fuse (main_fuse, A × 230 V) when it is set.
+  const homePhases = (m.system?.phases || []).filter((p) => isNum(p.load));
+  const homeLimitW = m.system?.fuse ? m.system.fuse * 230 : 0;
+  const homeBars = phaseBars(homePhases.map((p) => ({ name: p.name, power: p.load })), homeLimitW || Math.max(1, ...homePhases.map((p) => Math.abs(p.load))), Boolean(homeLimitW));
   const genBox = () => {
     const limit = gen.phaseLimit || Math.max(1, ...gen.phases.map((p) => p.power));
     if (!gen.active) return `
@@ -11821,11 +11830,7 @@ function renderExpanse(m) {
       <span class="exp-code">GEN-05</span><small>${escapeHtml(t.generator)}</small>
       <b>${escapeHtml(formatPower(0, locale))}</b><em>${escapeHtml(t.idle)}</em>
     </button>`;
-    const bars = gen.phases.length >= 2 ? `<span class="exp-gph">${gen.phases.map((p) => {
-      const share = clamp((p.power / limit) * 100, 0, 100);
-      const level = !gen.phaseLimit ? "" : share >= 94 ? "bad" : share >= 80 ? "warn" : "ok";
-      return `<i class="${level}" title="L${p.n}"><u style="--w:${share.toFixed(0)}%"></u><s>L${p.n} ${escapeHtml(formatNumber(p.power / 1000, locale, 1))}</s></i>`;
-    }).join("")}</span>` : "";
+    const bars = phaseBars(gen.phases.map((p) => ({ name: `L${p.n}`, power: p.power })), limit, Boolean(gen.phaseLimit));
     return `
     <button class="exp-box gen" style="${pos(92, 72)}" ${entityAttr(gen.entityId)}>
       <span class="exp-code">GEN-05</span><small>${escapeHtml(t.generator)}</small>
@@ -11864,7 +11869,11 @@ function renderExpanse(m) {
       ${gen ? genBox() : ""}
       ${box("grid", 388, 72, "GRD-02", t.grid, formatPower(gridValue, locale), gridStatus(m), entityAttr(gridEntityId(m)))}
       ${!m.config.showBattery ? "" : box("battery", 92, 258, "BAT-03", t.battery, formatPower(batteryFlow, locale), batteryStatus(m), entityAttr(batteryEntityId(m)))}
-      ${box("load", 388, 258, "HAB-04", t.home, formatPower(live.load, locale), "", entityAttr(m.ids.live.load))}
+      ${homeBars ? `
+      <button class="exp-box load" style="${pos(388, 258)}" ${entityAttr(m.ids.live.load)}>
+        <span class="exp-code">HAB-04</span><small>${escapeHtml(t.home)}</small>
+        <b>${escapeHtml(formatPower(live.load, locale))}</b>${homeBars}
+      </button>` : box("load", 388, 258, "HAB-04", t.home, formatPower(live.load, locale), "", entityAttr(m.ids.live.load))}
     </div>
     ${m.config.showBattery ? `
     <button class="exp-soc" ${entityAttr(batteryEntityId(m))}>
